@@ -4,18 +4,18 @@ import { AuthService } from './domain/service/auth.service'
 import { CognitoAuthModule } from '@nestjs-cognito/auth'
 import { AuthResolver } from './api/resolver/auth.resolver'
 import { AuthMapper } from './mapper/auth.mapper'
-import { UserService } from '../user/domain/serivce/user.service'
-import { UserMapper } from '../user/mapper/user.mapper'
 import { LocationMapper } from '../location/mapper/location.mapper'
 import { MeetingScheduleMapper } from '../meeting/mapper/meeting-schedule.mapper'
 import { MeetingMapper } from '../meeting/mapper/meeting.mapper'
 import { ConfigService } from '@nestjs/config'
 import { fromEnv } from '@aws-sdk/credential-providers'
 import { type EnvironmentVariables } from '../config-validation'
+import { UserModule } from '../user/user.module'
 
 @Module({
   imports: [
     HttpModule,
+    UserModule,
     CognitoAuthModule.registerAsync({
       imports: [],
       useFactory: async (
@@ -40,8 +40,6 @@ import { type EnvironmentVariables } from '../config-validation'
     AuthService,
     AuthResolver,
     AuthMapper,
-    UserService,
-    UserMapper,
     LocationMapper,
     MeetingScheduleMapper,
     MeetingMapper,

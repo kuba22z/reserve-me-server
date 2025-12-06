@@ -1,4 +1,5 @@
 !terraform.gitignore
+*.esbuild
 
 # compiled output
 /dist

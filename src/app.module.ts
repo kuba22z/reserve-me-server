@@ -39,6 +39,8 @@ dayjs.extend(duration)
       driver: ApolloDriver,
       autoSchemaFile: true,
       sortSchema: true,
+      playground: process.env.NODE_ENV === 'local',
+      introspection: process.env.NODE_ENV === 'local',
       formatError: (
         formattedError: GraphQLFormattedError
       ): GraphQLFormattedError | ErrorDto => {

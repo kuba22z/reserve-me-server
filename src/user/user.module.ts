@@ -19,5 +19,6 @@ import { PrismaService } from '../prisma.service'
     PrismaService,
   ],
   imports: [HttpModule],
+  exports: [UserService],
 })
 export class UserModule {}

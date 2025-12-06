@@ -1,32 +1,42 @@
 import { NestFactory } from '@nestjs/core'
-
 import { AppModule } from './app.module'
 import { ValidationPipe } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { type EnvironmentVariables } from './config-validation'
+import { type Handler } from 'aws-lambda'
+import { type Express } from 'express'
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule)
-  // ValidationPipe was created to be as generic as possible, we can realize
-  // its full utility by setting it up as a global-scoped pipe so that it is
-  // applied to every route handler across the entire application.
-  app.useGlobalPipes(new ValidationPipe())
-  // define useContainer in main.ts file
-  // useContainer(app.select(AppModule), { fallbackOnErrors: true })
+let cachedServer: Handler
 
-  // app.useGlobalFilters(new PrismaClientExceptionFilter())
+const bootstrapServer = async (): Promise<Handler> => {
+  if (!cachedServer) {
+    const app = await NestFactory.create(AppModule)
+    app.useGlobalPipes(new ValidationPipe())
+    const configService = app.get<
+      ConfigService,
+      ConfigService<EnvironmentVariables, true>
+    >(ConfigService)
 
-  const configService = app.get<
-    ConfigService,
-    ConfigService<EnvironmentVariables, true>
-  >(ConfigService)
+    app.enableCors({
+      origin: [configService.get('CLIENT_DOMAIN')],
+      methods: ['GET', 'POST'],
+      credentials: true,
+    })
+    await app.init()
 
-  app.enableCors({
-    origin: [configService.get('CLIENT_DOMAIN')],
-    methods: ['GET', 'POST'],
-    credentials: true,
-  })
-  await app.listen(configService.get('PORT') ?? 8080)
+    // Wrap the underlying Express app with serverless-http at runtime
+    const serverlessLib = (await import('serverless-http')).default
+    const expressApp = app.getHttpAdapter().getInstance() as Express
+    const handler = serverlessLib(expressApp)
+
+    // Store the lambda handler in the cachedServer variable
+    cachedServer = handler
+  }
+  return cachedServer
 }
 
-void bootstrap()
+export const handler: Handler = async (event, context, callback) => {
+  context.callbackWaitsForEmptyEventLoop = false
+  const server = await bootstrapServer()
+  return await server(event, context, callback)
+}
