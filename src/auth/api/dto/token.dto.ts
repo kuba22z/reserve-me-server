@@ -2,7 +2,7 @@ import { ObjectType } from '@nestjs/graphql'
 import { CognitoTokenResponseDto } from './cognito/cognito-token-response.dto'
 import { type CognitoGroupDto } from './cognito-groups.dto'
 
-@ObjectType({ description: 'TokenDto' })
+@ObjectType('TokenDto')
 export class TokenDto {
   public accessToken: string
   public refreshToken?: string

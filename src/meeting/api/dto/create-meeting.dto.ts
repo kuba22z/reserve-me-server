@@ -1,7 +1,7 @@
 import { InputType } from '@nestjs/graphql'
 import { type CreateMeetingScheduleDto } from './create-meeting-schedule.dto'
 
-@InputType()
+@InputType('CreateMeetingDto')
 export class CreateMeetingDto {
   public createdByExternalRefId: string
   public notes: string

@@ -1,6 +1,6 @@
 import { ObjectType } from '@nestjs/graphql'
 
-@ObjectType({ description: 'ErrorDto' })
+@ObjectType('ErrorDto')
 export class ErrorDto {
   statusCode: number
   message: string

@@ -90,7 +90,7 @@ export class PeriodicScheduleService {
     return periodicMeetings
       .filter(({ schedules }) => schedules.length > 0)
       .map((meeting) => {
-        const firstSchedule = meeting.schedules.at(0)
+        const firstSchedule = meeting.schedules[0]
         assert(firstSchedule)
         const schedule = meeting.schedules.reduce((latest, current) => {
           return current.startDate > latest.startDate ? current : latest

@@ -1,6 +1,6 @@
 import { ObjectType } from '@nestjs/graphql'
 
-@ObjectType({ description: 'Counter' })
+@ObjectType('CounterDto')
 export class CounterDto {
   public count: number
 

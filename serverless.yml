@@ -5,42 +5,45 @@ provider:
   runtime: nodejs18.x
   region: eu-central-1
   environment:
-    PORT: 8080
+    PORT: ${env:PORT}
+    APP_NAME: ${env:APP_NAME}
+    AUTH_ENABLED: ${env:AUTH_ENABLED}
 
-    APP_NAME: "reserve-me-dev"
-    AUTH_ENABLED: true
+    CLIENT_DOMAIN: ${env:CLIENT_DOMAIN}
+    CLIENT_LOGIN_REDIRECT_PATH: ${env:CLIENT_LOGIN_REDIRECT_PATH}
 
-    # CLIENT
-    CLIENT_DOMAIN: "https://reserve-me-client-git-dev-kuba22zs-projects.vercel.app"
-    CLIENT_LOGIN_REDIRECT_PATH: "/auth/token"
+    DATABASE_URL: ${env:DATABASE_URL}
 
-    # POSTGRES
-    DATABASE_URL: "postgresql://reserve-me-dev_owner:scGYp9lrAMI2@ep-odd-dust-a21cb3qp.eu-central-1.aws.neon.tech/reserve-me-dev?sslmode=require"
+    COGNITO_USER_POOL_ID: ${env:COGNITO_USER_POOL_ID}
+    COGNITO_CLIENT_ID: ${env:COGNITO_CLIENT_ID}
+    COGNITO_CLIENT_SECRET: ${env:COGNITO_CLIENT_SECRET}
+    COGNITO_TOKEN_USE: ${env:COGNITO_TOKEN_USE}
+    COGNITO_DOMAIN: ${env:COGNITO_DOMAIN}
 
-    # AWS COGNITO
-    COGNITO_USER_POOL_ID: "eu-central-1_p1owKAltu"
-    COGNITO_CLIENT_ID: "53b61ih8acsve67t26j0c3qke6"
-    COGNITO_CLIENT_SECRET: "i35is0rnatnc4p6olgn0bn6l6dsg6t2prfd050942l20l06b5q4"
-    COGNITO_TOKEN_USE: "access"
-    COGNITO_DOMAIN: "https://reserve-me.auth.eu-central-1.amazoncognito.com"
+    TEST_EMPLOYEE_USER_NAME: ${env:TEST_EMPLOYEE_USER_NAME}
+    TEST_EMPLOYEE_NAME: ${env:TEST_EMPLOYEE_NAME}
+    TEST_EMPLOYEE_PHONE_NUMBER: ${env:TEST_EMPLOYEE_PHONE_NUMBER}
+    TEST_EMPLOYEE_PASSWORD: ${env:TEST_EMPLOYEE_PASSWORD}
 
-    # Cognito Test User
-    TEST_EMPLOYEE_USER_NAME: "test-employee"
-    TEST_EMPLOYEE_NAME: "Janusz Pracownik"
-    TEST_EMPLOYEE_PHONE_NUMBER: "+48000000000000"
-    TEST_EMPLOYEE_PASSWORD: "Nrx2~9=S,dBHy#6"
-    NODE_ENV: "dev"
+    NODE_ENV: ${env:NODE_ENV}
 
 plugins:
-  - serverless-offline
   - serverless-esbuild
+  - serverless-offline
+  - serverless-dotenv-plugin
+
+build:
+  esbuild: false
 
 custom:
   esbuild:
     bundle: true
-    target: node14
+    minify: true
+    target: node18
     platform: node
+    sourcemap: true
     external:
+      - aws-sdk
       - "@apollo/gateway"
       - "@apollo/subgraph"
       - "@apollo/subgraph/package.json"
@@ -52,6 +55,8 @@ custom:
       - "@nestjs/websockets/socket-module"
       - "@nestjs/microservices/microservices-module"
       - '@prisma/client'
+  dotenv:
+    path: .env.dev
 package:
   patterns:
     - node_modules/.prisma/client/**

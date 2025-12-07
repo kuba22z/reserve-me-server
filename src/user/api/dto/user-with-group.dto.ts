@@ -2,7 +2,7 @@ import { Field, ObjectType } from '@nestjs/graphql'
 import { type MeetingDto } from '../../../meeting/api/dto/meeting.dto'
 import { CognitoGroupDto } from '../../../auth/api/dto/cognito-groups.dto'
 
-@ObjectType({ description: 'UserDto' })
+@ObjectType('UserWithGroupDto')
 export class UserWithGroupDto {
   public id: string
   public phoneNumber: string

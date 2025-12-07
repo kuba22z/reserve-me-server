@@ -1,6 +1,6 @@
 import { InputType } from '@nestjs/graphql'
 
-@InputType({ description: 'CreateLocationDto' })
+@InputType('CreateLocationDto')
 export class CreateLocationDto {
   name: string
   street: string

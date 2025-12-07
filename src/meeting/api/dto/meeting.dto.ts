@@ -1,7 +1,7 @@
 import { type MeetingScheduleDto } from './meeting-schedule.dto'
 import { ObjectType } from '@nestjs/graphql'
 
-@ObjectType({ description: 'Meeting' })
+@ObjectType('MeetingDto')
 export class MeetingDto {
   public id: number
   public notes?: string

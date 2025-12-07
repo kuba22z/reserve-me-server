@@ -5,6 +5,7 @@ import { ConfigService } from '@nestjs/config'
 import { type EnvironmentVariables } from './config-validation'
 import { type Handler } from 'aws-lambda'
 import { type Express } from 'express'
+import 'reflect-metadata'
 
 let cachedServer: Handler
 

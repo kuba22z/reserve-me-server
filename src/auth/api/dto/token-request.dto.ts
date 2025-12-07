@@ -1,7 +1,7 @@
 import { InputType } from '@nestjs/graphql'
 import { type GrantTypeDto } from './grant-type.dto'
 
-@InputType({ description: 'TokenRequestDto' })
+@InputType('TokenRequestDto')
 export class TokenRequestDto {
   grantType: GrantTypeDto
   refreshToken?: string

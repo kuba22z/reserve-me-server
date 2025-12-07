@@ -1,7 +1,7 @@
 import { Field, InputType } from '@nestjs/graphql'
 import { CognitoGroupDto } from '../../../auth/api/dto/cognito-groups.dto'
 
-@InputType()
+@InputType('CreateUserDto')
 export class CreateUserDto {
   public phoneNumber: string
   public name: string

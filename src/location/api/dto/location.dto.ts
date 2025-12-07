@@ -1,6 +1,6 @@
 import { ObjectType } from '@nestjs/graphql'
 
-@ObjectType({ description: 'LocationDto' })
+@ObjectType('LocationDto')
 export class LocationDto {
   id: number
   name: string

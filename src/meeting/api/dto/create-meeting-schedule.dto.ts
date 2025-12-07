@@ -1,6 +1,6 @@
 import { InputType } from '@nestjs/graphql'
 
-@InputType({ description: 'CreateMeetingSchedule' })
+@InputType('CreateMeetingSchedule')
 export class CreateMeetingScheduleDto {
   public startDate: Date
   public endDate: Date

@@ -1,7 +1,7 @@
 import { type LocationDto } from '../../../location/api/dto/location.dto'
 import { ObjectType } from '@nestjs/graphql'
 
-@ObjectType({ description: 'MeetingSchedule' })
+@ObjectType('MeetingScheduleDto')
 export class MeetingScheduleDto {
   public id: number
   public startDate: Date
